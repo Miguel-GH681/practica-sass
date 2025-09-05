@@ -1,0 +1,81 @@
+@use 'variables' as v;
+
+body{
+    margin: 0px;
+    font-family: sans-serif;
+}
+
+@mixin flexbox-configuration($configuration, $direction){
+    display: flex;
+    justify-content: $configuration;
+    align-items: center;
+    flex-direction: $direction;
+}
+
+@mixin container{
+    height: 70px;
+    width: 100%;
+}
+
+@mixin menu-item{
+    text-decoration: none;
+    border-bottom: 2px solid v.$secondary-color;
+}
+
+@mixin text-configuration($fontSize, $fontWeight, $color){
+    color: $color;
+    font-size: $fontSize;
+    font-weight: $fontWeight;
+}
+
+@mixin content-button($width, $height, $color){
+    height: $height;
+    width: $width;
+    border: v.$border;
+    background-color: $color;
+    box-shadow: v.$shadow;
+    border-radius: 10px;
+}
+
+.header{
+    @include flexbox-configuration(space-between, row);
+    @include container;
+    box-shadow: v.$shadow;
+
+    .header__nav-list{
+        @include flexbox-configuration(start, row);
+        .header__nav-item{
+            list-style-type: none;
+            width: 110px;
+            a{
+                @include menu-item;
+                @include text-configuration(v.$m-font-size, 100, v.$text-color);
+            }
+        }
+    }
+
+    .header__title{
+        @include text-configuration(v.$l-font-size, 500, v.$text-color);
+        padding-left: 10px;
+    }
+}
+
+.content{
+    @include flexbox-configuration(center, column);
+    height: calc(100vh - 156px);
+
+    .content__title{
+        @include text-configuration(v.$xl-font-size, 200, v.$secondary-color)
+    }
+
+    .content__button{
+        @include content-button(200px, 50px, v.$primary-color);
+        @include text-configuration(v.$m-font-size, 100, v.$text-color);
+   }    
+}
+
+.footer{
+    @include flexbox-configuration(center, row);
+    @include container;
+    border-top: v.$border;
+}
